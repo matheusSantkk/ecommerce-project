@@ -1,8 +1,16 @@
 import dayjs from "dayjs";
 import { Link } from "react-router";
 import { Fragment } from "react";
+import axios from "axios";
 
-export function OrderDetailsGrid({ order }) {
+export function OrderDetailsGrid({ order, loadCart }) {
+  const addToCart = async (product) => {
+    await axios.post("/api/cart-items", {
+      productId: product.productId,
+      quantity: 1,
+    });
+    await loadCart();
+  };
 
   return (
     <div className="order-details-grid">
@@ -14,7 +22,7 @@ export function OrderDetailsGrid({ order }) {
             </div>
 
             <div className="product-details">
-              <div className="product-name">{product.name}</div>
+              <div className="product-name">{product.product.name}</div>
               <div className="product-delivery-date">
                 Arriving on:{" "}
                 {dayjs(product.estimatedDeliveryTimeMs).format("MMMM D")}
@@ -22,7 +30,10 @@ export function OrderDetailsGrid({ order }) {
               <div className="product-quantity">
                 Quantity: {product.quantity}
               </div>
-              <button className="buy-again-button button-primary">
+              <button
+                className="buy-again-button button-primary"
+                onClick={() => addToCart(product)}
+              >
                 <img
                   className="buy-again-icon"
                   src="/images/icons/buy-again.png"
