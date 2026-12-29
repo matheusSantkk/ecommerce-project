@@ -1,10 +1,32 @@
 import axios from "axios";
 import { formatMoney } from "../../utils/money";
+import { useState } from "react";
 
 export function CartItemDetails({ cartItem, loadCart }) {
+  const [update, isUpdate] = useState(false);
+  const [quantity, setQuantity] = useState("");
+
+  const handleQuantityUpdate = async () => {
+    if (update) {
+      await updateCart();
+    } else {
+      setQuantity(cartItem.quantity);
+      isUpdate(true);
+    }
+  };
+
   const deleteCartItem = async () => {
     await axios.delete(`/api/cart-items/${cartItem.productId}`);
     await loadCart();
+  };
+
+  const updateCart = async () => {
+    await axios.put(`/api/cart-items/${cartItem.productId}`, {
+      quantity: Number(quantity),
+    });
+
+    await loadCart();
+    isUpdate(false);
   };
 
   return (
@@ -19,9 +41,32 @@ export function CartItemDetails({ cartItem, loadCart }) {
         <div className="product-quantity">
           <span>
             Quantity:{" "}
-            <span className="quantity-label">{cartItem.quantity}</span>
+            {update ? (
+              <input
+                className="quantity-input"
+                type="text"
+                value={quantity}
+                onChange={(event) => {
+                  setQuantity(event.target.value);
+                }}
+                onKeyDown={(event) => {
+                  if (event.key === "Enter") {
+                    handleQuantityUpdate();
+                  } else if (event.key === "Escape") {
+                    isUpdate(false);
+                  }
+                }}
+              />
+            ) : (
+              <span className="quantity-label">{cartItem.quantity}</span>
+            )}
           </span>
-          <span className="update-quantity-link link-primary">Update</span>
+          <span
+            className="update-quantity-link link-primary"
+            onClick={handleQuantityUpdate}
+          >
+            Update
+          </span>
           <span
             className="delete-quantity-link link-primary"
             onClick={deleteCartItem}

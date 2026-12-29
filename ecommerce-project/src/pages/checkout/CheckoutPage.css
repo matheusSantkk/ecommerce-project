@@ -209,3 +209,9 @@
   margin-top: 20px;
   margin-bottom: 19px;
 }
+
+.checkout-page .quantity-input {
+  width: 20px;
+  margin: 0 2px;
+  
+}

@@ -4,6 +4,7 @@ import { useState } from "react";
 
 export function Product({ product, loadCart }) {
   const [quantity, setQuantity] = useState(1);
+  const [showAddedMensage, setShowAddedMensage] = useState(0);
 
   const addToCart = async () => {
     await axios.post("/api/cart-items", {
@@ -11,6 +12,12 @@ export function Product({ product, loadCart }) {
       quantity,
     });
     await loadCart();
+
+    setShowAddedMensage(1);
+
+    setTimeout(() => {
+      setShowAddedMensage(0);
+    }, 2000);
   };
 
   const selectQuantity = (event) => {
@@ -55,7 +62,13 @@ export function Product({ product, loadCart }) {
 
       <div className="product-spacer"></div>
 
-      <div className="added-to-cart">
+      <div
+        className="added-to-cart"
+        style={{
+          opacity: showAddedMensage ? 1 : 0,
+          transition: "opacity 200ms ease-out",
+        }}
+      >
         <img src="/images/icons/checkmark.png" />
         Added
       </div>

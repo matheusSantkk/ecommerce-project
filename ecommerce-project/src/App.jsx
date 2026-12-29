@@ -7,6 +7,9 @@ import { NotFoundPage } from "./pages/not-found/NotFoundPage";
 import { useEffect, useState } from "react";
 import axios from "axios";
 
+window.axios = axios
+
+
 const App = () => {
   const [cart, setCart] = useState([]);
 
@@ -27,7 +30,10 @@ const App = () => {
           path="/checkout"
           element={<CheckoutPage cart={cart} loadCart={loadCart} />}
         />
-        <Route path="/orders" element={<OrdersPage cart={cart} loadCart={loadCart} />} />
+        <Route
+          path="/orders"
+          element={<OrdersPage cart={cart} loadCart={loadCart} />}
+        />
         <Route
           path="/tracking/:orderId/:productId"
           element={<TrackingPage cart={cart} />}
